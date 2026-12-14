@@ -14,3 +14,12 @@ DOMAIN-SUFFIX,wikisource.org
 DOMAIN-SUFFIX,wikiversity.org
 DOMAIN-SUFFIX,wikivoyage.org
 DOMAIN-SUFFIX,wiktionary.org
+# Google Play 商店及更新检查
+DOMAIN,play-fe.googleapis.com,Proxy
+DOMAIN,play.googleapis.com,Proxy
+DOMAIN,android.clients.google.com,Proxy
+DOMAIN,play.google.com,Proxy
+
+# 国行 Google Play 特殊域名
+DOMAIN-SUFFIX,services.googleapis.cn,Proxy
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Proxy
