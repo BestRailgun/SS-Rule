@@ -1,24 +1,2 @@
-# 内容：我的自定义
-DOMAIN-SUFFIX,xiaomi.eu
-# 内容：Wikipedia 维基相关域名
-DOMAIN-SUFFIX,zh.wikipedia.org
-DOMAIN-SUFFIX,mediawiki.org
-DOMAIN-SUFFIX,wikibooks.org
-DOMAIN-SUFFIX,wikidata.org
-DOMAIN-SUFFIX,wikileaks.org
-DOMAIN-SUFFIX,wikimedia.org
-DOMAIN-SUFFIX,wikinews.org
-DOMAIN-SUFFIX,wikipedia.org
+# Loyalsoldier gfw 目前只覆盖 zh.wikiquote.org。
 DOMAIN-SUFFIX,wikiquote.org
-DOMAIN-SUFFIX,wikisource.org
-DOMAIN-SUFFIX,wikiversity.org
-DOMAIN-SUFFIX,wikivoyage.org
-DOMAIN-SUFFIX,wiktionary.org
-# Google Play 商店及更新检查
-DOMAIN,play-fe.googleapis.com,Proxy
-DOMAIN,play.googleapis.com,Proxy
-DOMAIN,android.clients.google.com,Proxy
-DOMAIN,play.google.com,Proxy
-# 国行 Google Play 特殊域名
-DOMAIN-SUFFIX,services.googleapis.cn,Proxy
-DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Proxy
