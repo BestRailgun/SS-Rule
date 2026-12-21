@@ -80,6 +80,7 @@ rules:
   - RULE-SET,Direct,DIRECT
   - RULE-SET,Ezios,Proxy
   - RULE-SET,SteamCN,DIRECT
+  - RULE-SET,SteamCNMeta,DIRECT
   - RULE-SET,GoogleFCM,GoogleFCM
   - RULE-SET,Telegram,Telegram
   - RULE-SET,TelegramIP,Telegram,no-resolve
@@ -92,7 +93,8 @@ rules:
   - RULE-SET,GlobalMedia,GlobalMedia
   - RULE-SET,Apple,Apple
   - RULE-SET,Steam,Game
-  - RULE-SET,Nintendo,Game,no-resolve
+  - RULE-SET,SteamIP,Game,no-resolve
+  - RULE-SET,Nintendo,Game
   - RULE-SET,PlayStation,Game
   - RULE-SET,Epic,Game
   - RULE-SET,Xbox,Game
@@ -146,8 +148,15 @@ rule-providers:
     behavior: classical
     format: text
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.list
-    path: ./RuleSet/SteamCN.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    path: ./RuleSet/SteamCN-ACL4SSR.list
+  SteamCNMeta:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs
+    path: ./RuleSet/SteamCNMeta.mrs
   GoogleFCM:
     type: http
     behavior: classical
@@ -199,18 +208,25 @@ rule-providers:
     path: ./RuleSet/Apple.mrs
   Steam:
     type: http
-    behavior: classical
-    format: text
+    behavior: domain
+    format: mrs
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.list
-    path: ./RuleSet/Steam.list
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs
+    path: ./RuleSet/Steam.mrs
+  SteamIP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS32590.mrs
+    path: ./RuleSet/SteamIP.mrs
   Nintendo:
     type: http
-    behavior: classical
-    format: yaml
+    behavior: domain
+    format: mrs
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml
-    path: ./RuleSet/Nintendo.yaml
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nintendo.mrs
+    path: ./RuleSet/Nintendo.mrs
   PlayStation:
     type: http
     behavior: classical
@@ -227,11 +243,11 @@ rule-providers:
     path: ./RuleSet/Epic.list
   Xbox:
     type: http
-    behavior: classical
-    format: yaml
+    behavior: domain
+    format: mrs
     interval: 86400
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Xbox/Xbox.yaml
-    path: ./RuleSet/Xbox.yaml
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xbox.mrs
+    path: ./RuleSet/Xbox.mrs
   Origin:
     type: http
     behavior: classical
@@ -308,7 +324,7 @@ dns:
   nameserver-policy:
     '*,+.lan,+.local,+.localdomain,+.home.arpa,+.internal,+.localhost': [system]
     '+.in-addr.arpa,+.ip6.arpa': [system]
-    'rule-set:LAN,Direct,ChinaDomain,ChinaDomainsMRS,SteamCN,ChinaMedia': [system]
+    'rule-set:LAN,Direct,ChinaDomain,ChinaDomainsMRS,SteamCN,SteamCNMeta,ChinaMedia': [system]
 hosts: {}
 tun:
   enable: true
